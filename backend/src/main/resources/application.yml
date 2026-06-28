@@ -1,0 +1,45 @@
+server:
+  port: ${SERVER_PORT:8080}
+spring:
+  application:
+    name: public-asset-passport-api
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/pap}
+    username: ${DATABASE_USERNAME:pap}
+    password: ${DATABASE_PASSWORD:pap}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc.time_zone: UTC
+  flyway:
+    locations: classpath:db/migration,filesystem:../database/migrations
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+springdoc:
+  api-docs:
+    path: /api/v1/openapi
+  swagger-ui:
+    path: /swagger-ui.html
+pap:
+  jwt:
+    issuer: ${JWT_ISSUER:pap}
+    secret: ${JWT_SECRET:change-this-secret-to-a-strong-512-bit-production-value}
+    accessMinutes: ${JWT_ACCESS_MINUTES:20}
+    refreshDays: ${JWT_REFRESH_DAYS:14}
+  minio:
+    endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+    accessKey: ${MINIO_ACCESS_KEY:minioadmin}
+    secretKey: ${MINIO_SECRET_KEY:minioadmin}
+    bucket: ${MINIO_BUCKET:pap-documents}
+  ai:
+    baseUrl: ${AI_SERVICE_URL:http://localhost:8000}

@@ -1,0 +1,6 @@
+frontend/node_modules/
+frontend/dist/
+backend/target/
+ai-service/**/__pycache__/
+.pytest_cache/
+.env

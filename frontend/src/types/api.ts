@@ -1,0 +1,12 @@
+export type Role = "ADMIN" | "ASSET_MANAGER" | "INSPECTOR" | "CONTRACTOR" | "CITIZEN" | "EXECUTIVE";
+export type AuthResponse = { accessToken: string; refreshToken: string; email: string; fullName: string; role: Role; preferredLanguage?: string };
+export type Asset = { id: string; assetCode: string; name: string; category: string; status: string; replacementValue: number; latitude: number; longitude: number; healthScore: number; ward: string; qrObjectKey?: string };
+export type Complaint = { id: string; assetId: string; citizenName: string; description: string; status: string; priority: number };
+export type Inspection = { id: string; assetId: string; inspectedOn: string; conditionScore: number; notes: string; documentObjectKey?: string };
+export type WorkOrder = { id: string; assetId: string; contractorName: string; scheduledDate: string; budgetAmount: number; status: string };
+export type Dashboard = { assets: number; complaints: number; inspections: number; workOrders: number; categorySummary: unknown[]; complaintSummary: unknown[]; contractorSummary: unknown[] };
+export type Prediction = { type: string; score: number; recommendation: string };
+export type DocumentRecord = { id: string; filename: string; contentType: string; objectKey: string; sizeBytes: number };
+export type RoutePoint = { latitude: number; longitude: number };
+export type RouteAssetSummary = Asset & { activeComplaints: number; ongoingMaintenance: number; inspectionStatus: string; warrantyStatus: string; riskLevel: "normal" | "elevated" | "critical" };
+export type RouteAdvisory = { routeHealthScore: number; routeRiskScore: number; estimatedDelayMinutes: number; affectedAssets: number; criticalAlerts: string[]; assets: RouteAssetSummary[]; alternativeRoute: { label: string; extraMinutes: number; riskScore: number; reason: string }; infrastructureSummary: string; recommendation: string };
